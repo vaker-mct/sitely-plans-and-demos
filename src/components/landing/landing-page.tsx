@@ -27,11 +27,11 @@ export function LandingPage({ lang }: { lang: Lang }) {
 
 const meta = {
   es: {
-    title: "Sitely — Webs que venden",
+    title: "Sitely",
     description: "Diseño web y copywriting directo. Pedí tu demo gratis y mirá tu sitio en 24hs.",
   },
   en: {
-    title: "Sitely — Websites that sell",
+    title: "Sitely",
     description:
       "Web design and direct copywriting. Get a free demo and see your site in 24 hours.",
   },
