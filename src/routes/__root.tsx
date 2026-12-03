@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -82,10 +83,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Sitely — Webs que venden" },
-      { name: "description", content: "Diseño web y copywriting directo. Pedí tu demo gratis y mirá tu sitio en 24hs." },
+      {
+        name: "description",
+        content: "Diseño web y copywriting directo. Pedí tu demo gratis y mirá tu sitio en 24hs.",
+      },
       { name: "author", content: "Sitely" },
       { property: "og:title", content: "Sitely — Webs que venden" },
-      { property: "og:description", content: "Diseño web y copywriting directo. Pedí tu demo gratis y mirá tu sitio en 24hs." },
+      {
+        property: "og:description",
+        content: "Diseño web y copywriting directo. Pedí tu demo gratis y mirá tu sitio en 24hs.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -99,7 +106,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap",
       },
     ],
   }),
@@ -110,8 +117,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  // English pages live under /en; everything else is Spanish.
+  const lang = useRouterState({
+    select: (s) => (/^\/en(\/|$)/.test(s.location.pathname) ? "en" : "es"),
+  });
   return (
-    <html lang="es" suppressHydrationWarning>
+    <html lang={lang} suppressHydrationWarning>
       <head>
         {/* Applies the saved theme before first paint so dark mode never flashes light. */}
         <script

@@ -1,8 +1,10 @@
 import { ArrowRight, Check, Zap } from "lucide-react";
 import { whatsappUrl } from "./contact";
+import { useCopy } from "./i18n";
 import { Reveal } from "./reveal";
 
 export function Hero() {
+  const t = useCopy();
   return (
     <section id="inicio" className="relative overflow-hidden px-4 pt-16 pb-20 sm:px-6 sm:pt-24">
       {/* soft colour wash behind the hero */}
@@ -14,38 +16,37 @@ export function Hero() {
       <div className="relative mx-auto max-w-4xl text-center">
         <Reveal>
           <span className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-muted-foreground sm:text-sm">
-            <span className="text-primary">✦</span> Diseño web &amp; copywriting
+            <span className="text-primary">✦</span> {t.hero.badge}
           </span>
         </Reveal>
 
         <Reveal delay={80}>
-          <h1 className="mt-7 text-4xl leading-[1.05] font-semibold tracking-tighter text-balance text-foreground sm:text-7xl lg:text-8xl">
-            Tu web es linda. ¿Vende?
+          <h1 className="mt-7 text-4xl leading-[1.05] font-medium tracking-tighter text-balance text-foreground sm:text-7xl lg:text-8xl">
+            {t.hero.title}
           </h1>
         </Reveal>
 
         <Reveal delay={160}>
-          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-pretty text-muted-foreground sm:text-xl">
-            Si no vende, hay un motivo. Te lo mostramos en 24hs, con una demo gratis de tu nuevo
-            sitio.
+          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed font-light text-pretty text-muted-foreground sm:text-xl">
+            {t.hero.lead}
           </p>
         </Reveal>
 
         <Reveal delay={240}>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
-              href={whatsappUrl()}
+              href={whatsappUrl(t.whatsapp.demo)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center rounded-full bg-gradient-primary px-7 py-3.5 text-base font-semibold text-primary-foreground shadow-soft transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lift sm:w-auto"
+              className="inline-flex w-full items-center justify-center rounded-full bg-gradient-primary px-7 py-3.5 text-base font-medium text-primary-foreground shadow-soft transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lift sm:w-auto"
             >
-              Pedir demo gratis
+              {t.hero.cta}
             </a>
             <a
               href="#proceso"
-              className="group glass inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-3.5 text-base font-semibold text-foreground transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lift sm:w-auto"
+              className="group glass inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-3.5 text-base font-medium text-foreground transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lift sm:w-auto"
             >
-              Cómo funciona
+              {t.hero.how}
               <ArrowRight className="size-4 transition-transform duration-300 ease-out group-hover:translate-x-1.5" />
             </a>
           </div>
@@ -53,14 +54,22 @@ export function Hero() {
       </div>
 
       <Reveal delay={320} className="relative mx-auto mt-16 max-w-5xl sm:mt-20">
-        <BrowserMockup />
+        <BrowserMockup url={t.hero.url} chip1={t.hero.chip1} chip2={t.hero.chip2} />
       </Reveal>
     </section>
   );
 }
 
 /** Decorative Safari-style window with a stylised site inside. */
-function BrowserMockup() {
+function BrowserMockup({
+  url,
+  chip1,
+  chip2,
+}: {
+  url: string;
+  chip1: readonly string[];
+  chip2: readonly string[];
+}) {
   return (
     <div aria-hidden className="relative">
       <div className="animate-float-slow overflow-hidden rounded-2xl border border-border bg-card shadow-window sm:rounded-3xl">
@@ -68,11 +77,11 @@ function BrowserMockup() {
         <div className="flex items-center gap-3 border-b border-border bg-muted/70 px-4 py-3">
           <div className="flex shrink-0 gap-1.5">
             <span className="size-3 rounded-full bg-destructive/70" />
-            <span className="size-3 rounded-full bg-chart-4" />
+            <span className="size-3 rounded-full bg-chart-5" />
             <span className="size-3 rounded-full bg-success" />
           </div>
           <div className="mx-auto flex h-7 w-full max-w-sm items-center justify-center rounded-lg bg-card text-xs text-muted-foreground">
-            tunegocio.com
+            {url}
           </div>
           <div className="w-12 shrink-0" />
         </div>
@@ -121,8 +130,8 @@ function BrowserMockup() {
           <Zap className="size-4" />
         </span>
         <span className="text-left">
-          <span className="block text-xs text-muted-foreground">Velocidad de carga</span>
-          <span className="block text-sm font-semibold text-foreground">Menos de 1 segundo</span>
+          <span className="block text-xs text-muted-foreground">{chip1[0]}</span>
+          <span className="block text-sm font-medium text-foreground">{chip1[1]}</span>
         </span>
       </div>
       <div
@@ -133,10 +142,8 @@ function BrowserMockup() {
           <Check className="size-4" />
         </span>
         <span className="text-left">
-          <span className="block text-xs text-muted-foreground">Ahora mismo</span>
-          <span className="block text-sm font-semibold text-foreground">
-            Nueva consulta recibida
-          </span>
+          <span className="block text-xs text-muted-foreground">{chip2[0]}</span>
+          <span className="block text-sm font-medium text-foreground">{chip2[1]}</span>
         </span>
       </div>
     </div>

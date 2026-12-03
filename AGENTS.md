@@ -36,4 +36,6 @@ use the editor.
 - The logo is a transparent black wordmark (`src/assets/sitely-logo.png.asset.json`); on dark surfaces apply `invert` instead of adding a second file; why: one source of truth for the brand mark.
 - Contact buttons build their link with `whatsappUrl()` from `src/components/landing/contact.ts`; why: the destination number lives in one place.
 - Dark mode is the `.dark` class on `<html>`, set before paint by the inline script in `src/routes/__root.tsx` and toggled by `ThemeToggle`; why: no light flash on load. Surfaces that stay dark in both themes use the `ink` tokens, never `bg-foreground`.
-- Plan and maintenance prices live in `src/components/landing/plans-data.ts`; why: prices are stated once and tested.
+- Prices per language live in `src/components/landing/pricing.ts`; why: prices are stated once and tested.
+- Each language has its own routes (Spanish at `/`, English under `/en`); all visible text comes from `useCopy()` in `src/components/landing/i18n.tsx`, never hard-coded in a component; why: pages server-render in the right language and both stay in sync.
+- English routes are flat files (`en.index.tsx`, `en.terms.tsx`); never add `en.tsx`; why: it would become a layout needing an Outlet.
