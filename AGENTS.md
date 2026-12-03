@@ -35,3 +35,5 @@ use the editor.
 - Scroll entrances use `Reveal` (`src/components/landing/reveal.tsx`) plus the `reveal` utility in `src/styles.css`, not an animation library; why: keeps the page light and honours reduced motion in one place.
 - The logo is a transparent black wordmark (`src/assets/sitely-logo.png.asset.json`); on dark surfaces apply `invert` instead of adding a second file; why: one source of truth for the brand mark.
 - Contact buttons build their link with `whatsappUrl()` from `src/components/landing/contact.ts`; why: the destination number lives in one place.
+- Dark mode is the `.dark` class on `<html>`, set before paint by the inline script in `src/routes/__root.tsx` and toggled by `ThemeToggle`; why: no light flash on load. Surfaces that stay dark in both themes use the `ink` tokens, never `bg-foreground`.
+- Plan and maintenance prices live in `src/components/landing/plans-data.ts`; why: prices are stated once and tested.

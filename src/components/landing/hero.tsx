@@ -14,20 +14,20 @@ export function Hero() {
       <div className="relative mx-auto max-w-4xl text-center">
         <Reveal>
           <span className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-muted-foreground sm:text-sm">
-            <span className="text-primary">✦</span> Diseño Web &amp; Copywriting de Alta Conversión
+            <span className="text-primary">✦</span> Diseño web &amp; copywriting
           </span>
         </Reveal>
 
         <Reveal delay={80}>
-          <h1 className="mt-7 text-4xl leading-[1.05] font-bold tracking-tight text-balance text-foreground sm:text-6xl lg:text-7xl">
-            Diseñamos la presencia digital que tu negocio necesita para vender más.
+          <h1 className="mt-7 text-4xl leading-[1.05] font-semibold tracking-tighter text-balance text-foreground sm:text-7xl lg:text-8xl">
+            Tu web es linda. ¿Vende?
           </h1>
         </Reveal>
 
         <Reveal delay={160}>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground sm:text-xl">
-            Combinamos la estética sobria e inteligente de nivel global con copywriting de respuesta
-            directa. Convertimos a tus visitantes en clientes leales sin fricción.
+          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-pretty text-muted-foreground sm:text-xl">
+            Si no vende, hay un motivo. Te lo mostramos en 24hs, con una demo gratis de tu nuevo
+            sitio.
           </p>
         </Reveal>
 
@@ -39,13 +39,13 @@ export function Hero() {
               rel="noopener noreferrer"
               className="inline-flex w-full items-center justify-center rounded-full bg-gradient-primary px-7 py-3.5 text-base font-semibold text-primary-foreground shadow-soft transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lift sm:w-auto"
             >
-              Solicitar Demo de 24hs (Gratis)
+              Pedir demo gratis
             </a>
             <a
               href="#proceso"
               className="group glass inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-3.5 text-base font-semibold text-foreground transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lift sm:w-auto"
             >
-              Ver Cómo Funciona
+              Cómo funciona
               <ArrowRight className="size-4 transition-transform duration-300 ease-out group-hover:translate-x-1.5" />
             </a>
           </div>

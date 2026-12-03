@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { whatsappUrl } from "./contact";
+import { ThemeToggle } from "./theme-toggle";
 import logo from "@/assets/sitely-logo.png.asset.json";
 
 const links = [
   { href: "#soluciones", label: "Soluciones" },
-  { href: "#proceso", label: "Nuestro Proceso" },
+  { href: "#proceso", label: "Proceso" },
   { href: "#planes", label: "Planes" },
-  { href: "#casos", label: "Casos de Éxito" },
+  { href: "#resultados", label: "Resultados" },
 ];
 
 export function Navbar() {
@@ -23,7 +24,7 @@ export function Navbar() {
               alt="Sitely"
               width={404}
               height={160}
-              className="h-8 w-auto"
+              className="h-8 w-auto dark:invert"
               fetchPriority="high"
             />
           </a>
@@ -33,21 +34,22 @@ export function Navbar() {
               <a
                 key={l.href}
                 href={l.href}
-                className="rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors duration-300 hover:bg-accent hover:text-foreground"
+                className="rounded-full px-3.5 py-2 text-sm text-muted-foreground transition-colors duration-300 hover:bg-accent hover:text-foreground"
               >
                 {l.label}
               </a>
             ))}
           </nav>
 
-          <div className="flex items-center justify-end gap-2">
+          <div className="flex items-center justify-end gap-1.5">
+            <ThemeToggle />
             <a
               href={whatsappUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden shrink-0 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-soft transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-primary-glow hover:shadow-lift sm:inline-flex"
+              className="hidden shrink-0 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-soft transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-primary-glow hover:shadow-lift sm:inline-flex"
             >
-              Pedir Demo Gratis
+              Pedir demo
             </a>
             <button
               type="button"
@@ -73,7 +75,7 @@ export function Navbar() {
                   key={l.href}
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="rounded-2xl px-3 py-3 text-base font-medium text-foreground transition-colors hover:bg-accent"
+                  className="rounded-2xl px-3 py-3 text-base text-foreground transition-colors hover:bg-accent"
                 >
                   {l.label}
                 </a>
@@ -83,9 +85,9 @@ export function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
-                className="mt-2 rounded-full bg-primary px-4 py-3 text-center text-base font-semibold text-primary-foreground"
+                className="mt-2 rounded-full bg-primary px-4 py-3 text-center text-base font-medium text-primary-foreground"
               >
-                Pedir Demo Gratis
+                Pedir demo
               </a>
             </nav>
           </div>

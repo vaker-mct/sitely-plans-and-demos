@@ -81,11 +81,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Sitely — Diseño web y copywriting de alta conversión" },
-      { name: "description", content: "Agencia digital que diseña sitios rápidos, claros y pensados para vender. Pedí tu demo gratis en 24hs." },
+      { title: "Sitely — Webs que venden" },
+      { name: "description", content: "Diseño web y copywriting directo. Pedí tu demo gratis y mirá tu sitio en 24hs." },
       { name: "author", content: "Sitely" },
-      { property: "og:title", content: "Sitely — Diseño web y copywriting de alta conversión" },
-      { property: "og:description", content: "Agencia digital que diseña sitios rápidos, claros y pensados para vender. Pedí tu demo gratis en 24hs." },
+      { property: "og:title", content: "Sitely — Webs que venden" },
+      { property: "og:description", content: "Diseño web y copywriting directo. Pedí tu demo gratis y mirá tu sitio en 24hs." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -111,8 +111,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="es">
+    <html lang="es" suppressHydrationWarning>
       <head>
+        {/* Applies the saved theme before first paint so dark mode never flashes light. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}",
+          }}
+        />
         <HeadContent />
       </head>
       <body>

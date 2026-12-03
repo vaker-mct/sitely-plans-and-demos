@@ -4,9 +4,9 @@ import { Hero } from "@/components/landing/hero";
 import { Navbar } from "@/components/landing/navbar";
 import { Faq, Guide, Plans, Problem, Process, TrustBand } from "@/components/landing/sections";
 
-const title = "Sitely — Diseño web y copywriting de alta conversión";
+const title = "Sitely — Webs que venden";
 const description =
-  "Diseñamos la presencia digital que tu negocio necesita para vender más. Pedí tu demo gratis en 24hs, sin compromiso.";
+  "Diseño web y copywriting directo. Pedí tu demo gratis y mirá tu sitio en 24hs.";
 
 // No og:image here: hosting injects the project's social preview.
 export const Route = createFileRoute("/")({
