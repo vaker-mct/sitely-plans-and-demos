@@ -88,7 +88,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "Diseño web y copywriting directo. Pedí tu demo gratis y mirá tu sitio en 24hs.",
       },
       { name: "author", content: "Sitely" },
-      { property: "og:title", content: "Sitely — Webs que venden" },
+      { property: "og:title", content: "Sitely" },
       {
         property: "og:description",
         content: "Diseño web y copywriting directo. Pedí tu demo gratis y mirá tu sitio en 24hs.",
