@@ -20,7 +20,7 @@ export function Navbar({ page }: { page: PageKey }) {
 
   const logoImg = (
     <img
-      src={logo.url}
+      src={logo}
       alt="Sitely"
       width={404}
       height={160}
