@@ -4,7 +4,7 @@ import { Menu, X } from "lucide-react";
 import { whatsappUrl } from "./contact";
 import { otherLang, pathFor, useCopy, useLang, type PageKey } from "./i18n";
 import { ThemeToggle } from "./theme-toggle";
-import logo from "@/assets/sitely-logo.png.asset.json";
+const logo = "/sitely-logo.png";
 
 const anchors = ["#soluciones", "#proceso", "#planes", "#resultados"];
 
