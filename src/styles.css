@@ -30,6 +30,14 @@
  */
 
 @theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
+  --color-primary-glow: var(--primary-glow);
+  --color-success: var(--success);
+  --shadow-soft: var(--elev-soft);
+  --shadow-lift: var(--elev-lift);
+  --shadow-window: var(--elev-window);
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -73,26 +81,32 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --radius: 1rem;
+  --background: oklch(0.972 0.002 286);
+  --foreground: oklch(0.228 0.004 286);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.228 0.004 286);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.228 0.004 286);
+  --primary: oklch(0.3 0.085 262);
+  --primary-foreground: oklch(0.985 0 0);
+  --primary-glow: oklch(0.42 0.11 258);
+  --secondary: oklch(0.985 0 0);
+  --secondary-foreground: oklch(0.228 0.004 286);
+  --muted: oklch(0.95 0.003 286);
+  --muted-foreground: oklch(0.52 0.008 286);
+  --accent: oklch(0.95 0.003 286);
+  --accent-foreground: oklch(0.228 0.004 286);
+  --success: oklch(0.68 0.12 165);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --border: oklch(0.922 0.006 286);
+  --input: oklch(0.922 0.006 286);
+  --ring: oklch(0.42 0.11 258);
+  --elev-soft: 0 1px 2px oklch(0.228 0.004 286 / 4%), 0 8px 24px -12px oklch(0.228 0.004 286 / 10%);
+  --elev-lift: 0 2px 4px oklch(0.228 0.004 286 / 5%), 0 24px 48px -20px oklch(0.228 0.004 286 / 22%);
+  --elev-window: 0 40px 80px -30px oklch(0.3 0.085 262 / 35%), 0 12px 30px -18px oklch(0.228 0.004 286 / 25%);
+  --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-glow));
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -149,8 +163,73 @@
     border-color: var(--color-border);
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.011em;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Frosted surface used by the navbar and cards. */
+@utility glass {
+  background-color: color-mix(in oklab, var(--card) 68%, transparent);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid color-mix(in oklab, var(--border) 75%, transparent);
+}
+
+/* Apple-style hover: rises a few px with a deeper shadow. */
+@utility lift {
+  transition: all 300ms ease-out;
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--elev-lift);
+  }
+}
+
+@utility bg-gradient-primary {
+  background-image: var(--gradient-primary);
+}
+
+/* Scroll entrance; Reveal sets data-visible when the element enters the viewport. */
+@utility reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+  &[data-visible="true"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-float,
+  .animate-float-slow {
+    animation: none;
   }
 }
