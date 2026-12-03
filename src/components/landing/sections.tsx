@@ -6,6 +6,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { cn } from "@/lib/utils";
+import { whatsappUrl } from "./contact";
 import { CountUp, Reveal } from "./reveal";
 
 function SectionHeading({
@@ -44,7 +45,9 @@ export function TrustBand() {
           </div>
           <div className="flex flex-col-reverse gap-1 px-6 py-8 text-center">
             <dt className="text-sm font-medium text-muted-foreground">Velocidad de Carga</dt>
-            <dd className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">Sub-1s</dd>
+            <dd className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+              Sub-1s
+            </dd>
           </div>
           <div className="flex flex-col-reverse gap-1 px-6 py-8 text-center">
             <dt className="text-sm font-medium text-muted-foreground">
@@ -182,10 +185,7 @@ export function Process() {
   return (
     <section id="proceso" className="scroll-mt-12 px-4 py-24 sm:px-6 sm:py-32">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          eyebrow="Nuestro proceso"
-          title="Un plan de 3 pasos, cero fricción."
-        />
+        <SectionHeading eyebrow="Nuestro proceso" title="Un plan de 3 pasos, cero fricción." />
         <ol className="relative mt-14 grid gap-5 md:grid-cols-3">
           {steps.map((s, i) => (
             <li key={s.title}>
@@ -273,9 +273,7 @@ export function Plans() {
                 <span
                   className={cn(
                     "self-start rounded-full px-3 py-1 text-xs font-semibold",
-                    p.featured
-                      ? "bg-background text-foreground"
-                      : "bg-muted text-muted-foreground",
+                    p.featured ? "bg-background text-foreground" : "bg-muted text-muted-foreground",
                   )}
                 >
                   {p.tag}
@@ -309,7 +307,9 @@ export function Plans() {
                   ))}
                 </ul>
                 <a
-                  href="#contacto"
+                  href={whatsappUrl(`Hola Sitely, me interesa el plan ${p.name}.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className={cn(
                     "mt-10 inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 ease-out hover:-translate-y-0.5",
                     p.featured
@@ -360,7 +360,10 @@ export function Faq() {
   return (
     <section id="faq" className="scroll-mt-12 px-4 py-24 sm:px-6 sm:py-32">
       <div className="mx-auto max-w-3xl">
-        <SectionHeading eyebrow="Preguntas frecuentes" title="Todo lo que querés saber antes de empezar." />
+        <SectionHeading
+          eyebrow="Preguntas frecuentes"
+          title="Todo lo que querés saber antes de empezar."
+        />
         <Reveal delay={100} className="mt-12">
           <Accordion type="single" collapsible className="space-y-3">
             {faqs.map((f) => (

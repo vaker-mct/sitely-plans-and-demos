@@ -1,4 +1,5 @@
 import { ArrowRight, Check, Zap } from "lucide-react";
+import { whatsappUrl } from "./contact";
 import { Reveal } from "./reveal";
 
 export function Hero() {
@@ -25,15 +26,17 @@ export function Hero() {
 
         <Reveal delay={160}>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground sm:text-xl">
-            Combinamos la estética sobria e inteligente de nivel global con copywriting de
-            respuesta directa. Convertimos a tus visitantes en clientes leales sin fricción.
+            Combinamos la estética sobria e inteligente de nivel global con copywriting de respuesta
+            directa. Convertimos a tus visitantes en clientes leales sin fricción.
           </p>
         </Reveal>
 
         <Reveal delay={240}>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
-              href="#contacto"
+              href={whatsappUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex w-full items-center justify-center rounded-full bg-gradient-primary px-7 py-3.5 text-base font-semibold text-primary-foreground shadow-soft transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lift sm:w-auto"
             >
               Solicitar Demo de 24hs (Gratis)
@@ -131,7 +134,9 @@ function BrowserMockup() {
         </span>
         <span className="text-left">
           <span className="block text-xs text-muted-foreground">Ahora mismo</span>
-          <span className="block text-sm font-semibold text-foreground">Nueva consulta recibida</span>
+          <span className="block text-sm font-semibold text-foreground">
+            Nueva consulta recibida
+          </span>
         </span>
       </div>
     </div>

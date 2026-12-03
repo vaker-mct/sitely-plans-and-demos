@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import logo from "@/assets/sitely-logo.png.asset.json";
+import { whatsappUrl } from "./contact";
 import { Reveal } from "./reveal";
 
 export function FooterCta() {
@@ -19,7 +20,9 @@ export function FooterCta() {
               Pedí tu demo gratis y recibí en 24hs una maqueta previa de tu sitio, sin compromiso.
             </p>
             <a
-              href="#contacto"
+              href={whatsappUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
               className="group mt-10 inline-flex items-center justify-center gap-2 rounded-full bg-background px-8 py-4 text-base font-semibold text-foreground transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lift"
             >
               Solicitar Demo de 24hs (Gratis)
@@ -36,9 +39,16 @@ export function FooterCta() {
               loading="lazy"
               className="h-8 w-auto invert"
             />
-            <nav aria-label="Legales y redes" className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-background/70">
+            <nav
+              aria-label="Legales y redes"
+              className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-background/70"
+            >
               {["Términos", "Privacidad", "Instagram", "LinkedIn"].map((l) => (
-                <a key={l} href="#contacto" className="transition-colors duration-300 hover:text-background">
+                <a
+                  key={l}
+                  href="#contacto"
+                  className="transition-colors duration-300 hover:text-background"
+                >
                   {l}
                 </a>
               ))}

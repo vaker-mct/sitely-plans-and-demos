@@ -34,3 +34,4 @@ use the editor.
 - Landing sections live in `src/components/landing/` and are composed in `src/routes/index.tsx`; why: one page, sections stay small and reorderable.
 - Scroll entrances use `Reveal` (`src/components/landing/reveal.tsx`) plus the `reveal` utility in `src/styles.css`, not an animation library; why: keeps the page light and honours reduced motion in one place.
 - The logo is a transparent black wordmark (`src/assets/sitely-logo.png.asset.json`); on dark surfaces apply `invert` instead of adding a second file; why: one source of truth for the brand mark.
+- Contact buttons build their link with `whatsappUrl()` from `src/components/landing/contact.ts`; why: the destination number lives in one place.

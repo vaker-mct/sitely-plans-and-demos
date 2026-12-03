@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import { whatsappUrl } from "./contact";
 import logo from "@/assets/sitely-logo.png.asset.json";
 
 const links = [
@@ -41,7 +42,9 @@ export function Navbar() {
 
           <div className="flex items-center justify-end gap-2">
             <a
-              href="#contacto"
+              href={whatsappUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
               className="hidden shrink-0 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-soft transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-primary-glow hover:shadow-lift sm:inline-flex"
             >
               Pedir Demo Gratis
@@ -64,11 +67,7 @@ export function Navbar() {
           }`}
         >
           <div className="overflow-hidden">
-            <nav
-              aria-label="Menú móvil"
-              className="flex flex-col gap-1 px-3 pb-4"
-              hidden={!open}
-            >
+            <nav aria-label="Menú móvil" className="flex flex-col gap-1 px-3 pb-4" hidden={!open}>
               {links.map((l) => (
                 <a
                   key={l.href}
@@ -80,7 +79,9 @@ export function Navbar() {
                 </a>
               ))}
               <a
-                href="#contacto"
+                href={whatsappUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
                 className="mt-2 rounded-full bg-primary px-4 py-3 text-center text-base font-semibold text-primary-foreground"
               >
