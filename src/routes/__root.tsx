@@ -82,7 +82,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Sitely — Webs que venden" },
+      { title: "Sitely" },
       {
         name: "description",
         content: "Diseño web y copywriting directo. Pedí tu demo gratis y mirá tu sitio en 24hs.",
